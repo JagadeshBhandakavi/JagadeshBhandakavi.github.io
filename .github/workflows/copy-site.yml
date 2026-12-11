@@ -1,0 +1,32 @@
+name: copy-site
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  copy:
+    if: ${{ !contains(github.event.head_commit.message, 'skip-ci') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the site files
+        run: |
+          set -e
+          mkdir -p photos
+          curl -fsSL https://jagadesh-portfolio-3sc8ya.freebuff.site/ -o index.html
+          curl -fsSL https://jagadesh-portfolio-3sc8ya.freebuff.site/photos/hero.jpg -o photos/hero.jpg
+          curl -fsSL https://jagadesh-portfolio-3sc8ya.freebuff.site/photos/train.jpg -o photos/train.jpg
+          ls -l index.html photos
+      - name: Commit the files
+        run: |
+          git config user.name "Jagadesh Bhandakavi"
+          git config user.email "jagadeshwarabhandakavi@gmail.com"
+          git add index.html photos
+          if git diff --cached --quiet; then echo "nothing to do"; exit 0; fi
+          git commit -m "Add site files [skip-ci]"
+          git push
