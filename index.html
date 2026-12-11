@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jagadesh Bhandakavi — ECE Student, Developer & Researcher</title>
+<meta name="description" content="Portfolio of Jagadesh Bhandakavi — Electronics and Communication Engineering student at Amrita Vishwa Vidyapeetham, developer and researcher." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     EDIT ME — the five lines below change the whole colour mood.
+     Click the "Surprise me" button on the page to see presets.
+     ============================================================ */
+  :root{
+    --bg:#FFF7EC;
+    --ink:#171420;
+    --card:#FFFFFF;
+    --a1:#C9F76F;   /* lime   */
+    --a2:#FF7A6B;   /* coral  */
+    --a3:#8B6BFF;   /* violet */
+    --a4:#63C7FF;   /* sky    */
+    --line:2px solid var(--ink);
+    --pop:7px 7px 0 var(--ink);
+    --pop-sm:4px 4px 0 var(--ink);
+    --radius:20px;
+    --wrap:1240px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    font-size:18px;
+    line-height:1.6;
+    overflow-x:hidden;
+    transition:background .45s ease,color .45s ease;
+  }
+  h1,h2,h3,h4,.display{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  ::selection{background:var(--a1);color:var(--ink)}
+
+  /* top progress bar */
+  #prog{position:fixed;inset:0 auto auto 0;height:5px;width:0;background:linear-gradient(90deg,var(--a3),var(--a2),var(--a1));z-index:99}
+
+  /* soft mouse follow glow */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(420px 420px at var(--mx,50%) var(--my,20%), color-mix(in srgb, var(--a3) 22%, transparent), transparent 70%);
+    transition:background .2s linear;
+  }
+
+  .wrap{width:min(var(--wrap),calc(100% - 40px));margin-inline:auto;position:relative;z-index:1}
+
+  /* ---------- nav ---------- */
+  header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:2px solid transparent;transition:border-color .3s,background .3s}
+  header.nav.stuck{border-color:var(--ink)}
+  .nav-in{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-weight:700;font-size:19px;text-decoration:none}
+  .dot{width:22px;height:22px;border-radius:50%;background:conic-gradient(var(--a1),var(--a2),var(--a3),var(--a4),var(--a1));border:var(--line);animation:spin 9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  nav.links{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  nav.links a{text-decoration:none;font-size:15px;font-weight:600;padding:8px 13px;border-radius:999px;border:2px solid transparent;transition:.18s}
+  nav.links a:hover,nav.links a:focus-visible{border-color:var(--ink);background:var(--a1);transform:translateY(-2px)}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:15px;
+    padding:11px 20px;border-radius:999px;border:var(--line);background:var(--card);box-shadow:var(--pop-sm);
+    transition:transform .16s,box-shadow .16s,background .2s;cursor:pointer}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .btn.fill{background:var(--a1)}
+  .btn.violet{background:var(--a3);color:#fff}
+  .btn.small{padding:8px 15px;font-size:14px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;
+    border:var(--line);background:var(--card);border-radius:999px;padding:7px 14px;box-shadow:var(--pop-sm)}
+  .badge .live{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+  .hero h1{font-size:clamp(38px,5.6vw,64px);margin:20px 0 16px;font-weight:700;text-wrap:balance}
+  .hero h1 .hl{position:relative;white-space:nowrap;z-index:0}
+  .hero h1 .hl::after{content:"";position:absolute;left:-4px;right:-4px;bottom:6px;height:34%;background:var(--a1);z-index:-1;border-radius:4px;transform:rotate(-1deg)}
+  .hero p.lead{font-size:19px;max-width:44ch;color:color-mix(in srgb,var(--ink) 80%,transparent);margin:0 0 26px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .socials{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+  .socials a{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;border:var(--line);
+    background:var(--card);box-shadow:var(--pop-sm);transition:.18s;text-decoration:none;font-size:18px}
+  .socials a:hover{transform:translate(-2px,-2px) rotate(-4deg);box-shadow:6px 6px 0 var(--ink);background:var(--a4)}
+
+  /* photo frame */
+  .photo-stage{position:relative;display:grid;place-items:center}
+  .photo-frame{position:relative;width:min(360px,86%);aspect-ratio:4/5;border:var(--line);border-radius:26px;
+    overflow:hidden;background:linear-gradient(150deg,var(--a4),var(--a3));box-shadow:12px 12px 0 var(--ink);
+    transform:rotate(2.5deg);transition:transform .35s}
+  .photo-frame:hover{transform:rotate(0deg) scale(1.015)}
+  .photo-frame img{position:relative;z-index:2;display:block;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+  .photo-fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-weight:600}
+  .photo-frame .tape{position:absolute;top:-14px;left:50%;translate:-50% 0;width:110px;height:26px;background:var(--a1);
+    border:var(--line);transform:rotate(-3deg);border-radius:3px;z-index:3}
+  .sticker{position:absolute;border:var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;
+    box-shadow:var(--pop-sm);animation:float 5s ease-in-out infinite}
+  .sticker.s1{top:6%;left:-4%;background:var(--a1);transform:rotate(-6deg)}
+  .sticker.s2{bottom:10%;right:-6%;background:var(--a2);animation-delay:.8s;transform:rotate(5deg)}
+  .sticker.s3{bottom:-2%;left:6%;background:var(--a4);animation-delay:1.6s;font-size:13px}
+  @keyframes float{50%{translate:0 -10px}}
+
+  /* ---------- marquee ---------- */
+  .marquee{border-block:var(--line);background:var(--ink);color:var(--bg);overflow:hidden;padding:12px 0;margin-top:26px}
+  .track{display:flex;gap:26px;width:max-content;animation:slide 26s linear infinite}
+  .marquee:hover .track{animation-play-state:paused}
+  .track span{font-family:"Space Grotesk";font-weight:500;font-size:15px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;opacity:.92}
+  .track span::after{content:"✦";margin-left:26px;color:var(--a1)}
+  @keyframes slide{to{transform:translateX(-50%)}}
+  #mTrack2{position:absolute;left:100%;top:0;display:flex;gap:26px;animation:slide2 26s linear infinite}
+  @keyframes slide2{to{transform:translateX(-200%)}}
+
+  /* ---------- sections ---------- */
+  section{padding:96px 0;position:relative}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    background:var(--a3);color:#fff;padding:6px 12px;border-radius:999px;border:var(--line);box-shadow:var(--pop-sm)}
+  .sec-head h2{font-size:clamp(32px,4.8vw,54px);margin-top:14px}
+  .sec-head p{max-width:46ch;margin:0;color:color-mix(in srgb,var(--ink) 75%,transparent)}
+
+  /* cards */
+  .card{background:var(--card);border:var(--line);border-radius:var(--radius);box-shadow:var(--pop);
+    padding:26px;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--ink)}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+  .about-grid .card p{margin:0 0 14px}
+  .about-grid .card p:last-child{margin-bottom:0}
+  .about-photo{border:var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--pop);background:var(--a2);aspect-ratio:4/3;position:relative;
+    transform:rotate(-1.5deg);transition:transform .3s}
+  .about-photo:hover{transform:rotate(0)}
+  .about-photo img{position:relative;z-index:2;display:block;width:100%;height:100%;object-fit:cover}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+  .fact{border:var(--line);border-radius:16px;padding:12px;text-align:center;background:var(--bg)}
+  .fact b{display:block;font-family:"Space Grotesk";font-size:24px}
+  .fact small{font-size:12.5px;opacity:.7}
+
+  /* skills */
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:20px;align-items:start}
+  .skill-card{border:var(--line);border-radius:var(--radius);background:var(--card);padding:22px;box-shadow:var(--pop);
+    transition:transform .2s,box-shadow .2s}
+  .skill-card:hover{transform:translateY(-4px)}
+  .skill-card h3{font-size:19px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .skill-card h3 .ic{width:34px;height:34px;border-radius:10px;border:var(--line);display:grid;place-items:center;font-size:17px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;border:2px solid var(--ink);
+    background:var(--bg);cursor:default;transition:.16s}
+  .chip:hover{background:var(--a1);transform:translateY(-3px) rotate(-2deg)}
+  .chip:nth-child(3n+2):hover{background:var(--a4)}
+  .chip:nth-child(3n):hover{background:var(--a2)}
+
+  /* projects */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+  .filter{font:inherit;font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;border:var(--line);background:var(--card);
+    cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:.16s}
+  .filter:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+  .filter[aria-pressed="true"]{background:var(--a3);color:#fff}
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+  .proj{display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(14px);animation:pop .4s forwards}
+  @keyframes pop{to{opacity:1;transform:none}}
+  .proj .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .proj h3{font-size:21px}
+  .proj .arrow{font-size:18px;text-decoration:none;border:var(--line);border-radius:10px;width:36px;height:36px;display:grid;place-items:center;background:var(--a1);flex:none;transition:.16s}
+  .proj .arrow:hover{transform:rotate(45deg)}
+  .proj p{font-size:15.5px;margin:0;color:color-mix(in srgb,var(--ink) 78%,transparent)}
+  .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+  .tag{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--a4);border:2px solid var(--ink)}
+  .tag:nth-child(2n){background:var(--a1)}
+  .tag:nth-child(3n){background:var(--a2)}
+  .ghost{border-style:dashed;background:transparent;box-shadow:none;display:grid;place-items:center;text-align:center;
+    color:color-mix(in srgb,var(--ink) 65%,transparent);min-height:190px}
+  .ghost:hover{box-shadow:none;transform:none;background:color-mix(in srgb,var(--a1) 22%,transparent)}
+
+  /* paper */
+  .paper{display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center;
+    background:linear-gradient(120deg,var(--a3),var(--a4));color:#fff;border:var(--line);border-radius:26px;padding:34px;box-shadow:var(--pop)}
+  .paper h3{font-size:clamp(24px,3vw,34px);margin-bottom:10px}
+  .paper p{margin:0;max-width:56ch;color:#fff}
+  .paper .btn{background:var(--a1);color:var(--ink)}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .contact-card{display:flex;gap:14px;align-items:center;text-decoration:none;padding:20px;border:var(--line);border-radius:18px;
+    background:var(--card);box-shadow:var(--pop-sm);transition:.18s}
+  .contact-card:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--ink);background:var(--a1)}
+  .contact-card .em{font-size:24px;width:46px;height:46px;display:grid;place-items:center;border:var(--line);border-radius:12px;background:var(--bg);flex:none}
+  .contact-card b{display:block;font-family:"Space Grotesk";font-size:16px}
+  .contact-card small{font-size:13px;opacity:.72;word-break:break-word}
+  .copy-mail{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+
+  /* footer */
+  footer{border-top:var(--line);padding:34px 0 44px;margin-top:40px}
+  .foot-in{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center;font-size:14.5px;padding-right:78px}
+  .foot-links{display:flex;gap:16px;flex-wrap:wrap}
+  .foot-links a{text-decoration:none;font-weight:600;border-bottom:2px solid var(--a2)}
+
+  /* ---------- hero stat strip ---------- */
+  .stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+  .stat-strip .fact{border-radius:18px;padding:16px 10px;background:var(--card);box-shadow:var(--pop-sm)}
+  .stat-strip .fact b{font-size:26px}
+
+  /* ---------- education ---------- */
+  .edu-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+  .edu-card{padding:32px}
+  .edu-card .school{display:flex;gap:16px;align-items:flex-start}
+  .edu-card .crest{width:64px;height:64px;flex:none;border:var(--line);border-radius:18px;display:grid;place-items:center;
+    font-size:28px;background:linear-gradient(150deg,var(--a4),var(--a3));box-shadow:var(--pop-sm)}
+  .edu-card h3{font-size:clamp(21px,2.4vw,27px);line-height:1.2}
+  .edu-card .meta{font-size:14.5px;font-weight:600;opacity:.72;margin-top:6px}
+  .edu-card p{font-size:16.5px;margin:16px 0 0;color:color-mix(in srgb,var(--ink) 80%,transparent)}
+  .course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:22px}
+  .course{border:var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);font-size:14.5px;font-weight:600}
+  .course small{display:block;font-weight:400;font-size:12.5px;opacity:.65;margin-top:3px}
+
+  /* ---------- timeline ---------- */
+  .timeline{position:relative;padding-left:34px;display:grid;gap:22px}
+  .timeline::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:3px;background:var(--ink);border-radius:3px;opacity:.9}
+  .tl-item{position:relative}
+  .tl-item::before{content:"";position:absolute;left:-31px;top:22px;width:16px;height:16px;border-radius:50%;
+    background:var(--a1);border:var(--line)}
+  .tl-item:nth-child(2n)::before{background:var(--a2)}
+  .tl-item:nth-child(3n)::before{background:var(--a4)}
+  .tl-item .card{padding:24px 26px}
+  .tl-when{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    border:2px solid var(--ink);border-radius:999px;padding:3px 11px;background:var(--a1);margin-bottom:10px}
+  .tl-item h3{font-size:20px;margin-bottom:8px}
+  .tl-item p{margin:0;font-size:16px;color:color-mix(in srgb,var(--ink) 78%,transparent)}
+  .tl-role{font-size:14px;font-weight:600;opacity:.7;margin-bottom:8px}
+
+  /* ---------- now / interests ---------- */
+  .now-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .now-card{border:var(--line);border-radius:var(--radius);padding:24px;background:var(--card);box-shadow:var(--pop)}
+  .now-card .big{font-size:30px;line-height:1;margin-bottom:12px;display:block}
+  .now-card h3{font-size:19px;margin-bottom:8px}
+  .now-card p{margin:0;font-size:15.5px;color:color-mix(in srgb,var(--ink) 78%,transparent)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .65s cubic-bezier(.2,.7,.3,1),transform .65s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* pop control */
+  .popwrap{position:fixed;right:18px;bottom:18px;z-index:60}
+  .popbtn{width:56px;height:56px;border-radius:50%;border:var(--line);background:var(--a1);box-shadow:var(--pop-sm);
+    font-size:22px;cursor:pointer;display:grid;place-items:center;transition:.18s}
+  .popbtn:hover{transform:rotate(-12deg) scale(1.06)}
+  .toast{position:fixed;left:50%;bottom:26px;translate:-50% 20px;opacity:0;background:var(--ink);color:var(--bg);
+    padding:11px 20px;border-radius:999px;font-size:14px;font-weight:600;transition:.3s;z-index:70;pointer-events:none}
+  .toast.show{opacity:1;translate:-50% 0}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;gap:34px;padding-top:40px}
+    .photo-stage{order:-1}
+    .edu-grid{grid-template-columns:1fr}
+    .stat-strip{grid-template-columns:repeat(2,1fr)}
+    .photo-frame{width:min(300px,80%)}
+    .about-grid{grid-template-columns:1fr}
+    .paper{grid-template-columns:1fr}
+    nav.links{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="dot"></span> Jagadesh</a>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#paper">Research</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn small fill" href="#contact">Say hi 👋</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <div class="wrap hero">
+    <div>
+      <span class="badge"><span class="live"></span> Open to internships &amp; collabs</span>
+      <h1>Hi, I'm <span class="hl">Jagadesh</span><br>I build &amp; I research.</h1>
+      <p class="lead"><strong>Electronics and Communication Engineering</strong> student at Amrita Vishwa Vidyapeetham. I build small, useful software, and I write papers about the parts I find interesting.</p>
+      <div class="hero-actions">
+        <a class="btn fill" href="#projects">See my work →</a>
+        <a class="btn" href="#contact">Let's talk</a>
+        <a class="btn" href="tel:+918867012995">📞 Call me</a>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/JagadeshBhandakavi" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">🐙</a>
+        <a href="https://www.linkedin.com/in/jagadesh-bhandakavi-2766a340b" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">in</a>
+        <a href="mailto:jagadeshwarabhandakavi@gmail.com" title="Gmail" aria-label="Gmail">✉️</a>
+        <a href="tel:+918867012995" title="Phone" aria-label="Phone">📞</a>
+        <a href="#paper" title="Research paper" aria-label="Research paper">📄</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="fact"><b data-count="9">0</b><small>projects</small></div>
+        <div class="fact"><b data-count="1">0</b><small>research paper</small></div>
+        <div class="fact"><b data-count="1">0</b><small>AI internship</small></div>
+        <div class="fact"><b data-count="7">0</b><small>skill areas</small></div>
+      </div>
+    </div>
+
+    <div class="photo-stage">
+      <div class="photo-frame tilt">
+        <span class="tape"></span>
+        <div class="photo-fallback">
+          <div>
+            <div style="font-size:52px">📸</div>
+            <div>Your photo here<br><small style="font-weight:400;opacity:.8">photos/hero.jpg</small></div>
+          </div>
+        </div>
+        <img src="photos/hero.jpg" alt="Portrait of Jagadesh Bhandakavi" onerror="this.style.display='none'">
+      </div>
+      <span class="sticker s1">💻 web dev</span>
+      <span class="sticker s2">🤖 ML</span>
+      <span class="sticker s3">✦ curious mind</span>
+    </div>
+  </div>
+
+  <!-- ================= MARQUEE ================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="track" id="mTrack">
+      <span>Python</span><span>C++</span><span>C</span><span>JavaScript</span><span>Machine Learning</span>
+      <span>OpenCV</span><span>LoRaWAN</span><span>SQL</span><span>Git &amp; GitHub</span><span>Data Analysis</span>
+      <span>LaTeX</span><span>Python</span><span>C++</span><span>C</span><span>JavaScript</span><span>Machine Learning</span>
+      <span>OpenCV</span><span>LoRaWAN</span><span>SQL</span><span>Git &amp; GitHub</span><span>Data Analysis</span><span>LaTeX</span>
+    </div>
+  </div>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker">01 — About</span>
+          <h2>A little about me</h2>
+        </div>
+        <p>I study electronics and communication engineering at Amrita Vishwa Vidyapeetham. In my free time I learn by building software.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="card reveal">
+          <p>I am an <strong>Electronics and Communication Engineering</strong> student at <strong>Amrita Vishwa Vidyapeetham</strong>. I like the full loop of a project: read, design, code, test, ship.</p>
+          <p>My course work covers circuits, signals and communication systems. Outside class I work in <strong>Python</strong> and <strong>C++</strong>. My projects go from small AI tools to console management systems. In December 2026 I joined the <strong>CodSoft AI internship</strong>, where I built a chatbot, a minimax game AI, image captioning, a recommendation system and face detection.</p>
+          <p>My research is a LoRaWAN study: how much battery a sensor spends to send data that is actually useful. That subject joins both sides of my degree — the radio link and the code that runs on the node. I also built <strong>AppliSense</strong>, my appliance project, and wrote the deck that goes with it.</p>
+          <p>I am open to internships in embedded systems, IoT, communication networks and software. Call me on <a href="tel:+918867012995"><strong>8867012995</strong></a> or send an email.</p>
+          <div class="facts">
+            <div class="fact"><b data-count="9">0</b><small>projects</small></div>
+            <div class="fact"><b data-count="1">0</b><small>research paper</small></div>
+            <div class="fact"><b data-count="1">0</b><small>AI internship</small></div>
+          </div>
+        </div>
+        <div class="about-photo reveal">
+          <div class="photo-fallback" style="background:linear-gradient(150deg,var(--a2),var(--a3));color:#fff">
+            <div style="text-align:center;padding:20px">🚆<br>photos/train.jpg</div>
+          </div>
+          <img src="photos/train.jpg" alt="Jagadesh on a train journey" onerror="this.style.display='none'">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section id="education" style="background:color-mix(in srgb,var(--a1) 18%,var(--bg))">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker" style="background:var(--a4);color:var(--ink)">02 — Education</span>
+          <h2>Where I study</h2>
+        </div>
+        <p>Electronics and communication engineering. The hardware side and the software side, together.</p>
+      </div>
+
+      <div class="edu-grid">
+        <div class="card edu-card reveal">
+          <div class="school">
+            <span class="crest">🎓</span>
+            <div>
+              <h3>Amrita Vishwa Vidyapeetham</h3>
+              <div class="meta">B.Tech · Electronics and Communication Engineering</div>
+            </div>
+          </div>
+          <p>I study how signals move through circuits, how radios send bits over the air, and how embedded code turns sensor data into something useful. My LoRaWAN paper grew out of this course work.</p>
+          <p style="margin-top:14px">Alongside the degree I keep building software: Python tools, AI models and small web apps. That mix is the work I want to do — hardware-aware software.</p>
+        </div>
+
+        <div class="card edu-card reveal">
+          <h3>Course work I have covered</h3>
+          <div class="course-grid">
+            <div class="course">Circuit theory<small>networks and analysis</small></div>
+            <div class="course">Signals &amp; systems<small>transform, response</small></div>
+            <div class="course">Digital electronics<small>logic and design</small></div>
+            <div class="course">Communication systems<small>modulation, links</small></div>
+            <div class="course">Microcontrollers<small>embedded basics</small></div>
+            <div class="course">Data structures<small>C and C++</small></div>
+            <div class="course">Programming<small>Python, C++</small></div>
+            <div class="course">Networks<small>IoT and LoRaWAN</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills" style="background:color-mix(in srgb,var(--a4) 16%,var(--bg))">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker" style="background:var(--a2)">03 — Skills</span>
+          <h2>What I work with</h2>
+        </div>
+        <p>Hover a skill. Everything here comes from a project or a course I finished — not from a checklist.</p>
+      </div>
+
+      <div class="skill-grid">
+        <div class="skill-card reveal">
+          <h3><span class="ic" style="background:var(--a1)">⌨️</span> Languages</h3>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">C++</span><span class="chip">C</span>
+            <span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">HTML5</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3><span class="ic" style="background:var(--a4)">🌐</span> Web</h3>
+          <div class="chips">
+            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+            <span class="chip">Responsive design</span><span class="chip">Web apps</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3><span class="ic" style="background:var(--a2)">🧠</span> AI &amp; Data</h3>
+          <div class="chips">
+            <span class="chip">Machine learning</span><span class="chip">OpenCV</span><span class="chip">scikit-learn</span>
+            <span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Matplotlib</span>
+            <span class="chip">Chatbots</span><span class="chip">Recommendation systems</span><span class="chip">Image captioning</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3><span class="ic" style="background:var(--a3);color:#fff">🛠️</span> Tools</h3>
+          <div class="chips">
+            <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span>
+            <span class="chip">Jupyter</span><span class="chip">Google Colab</span><span class="chip">Linux</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3><span class="ic" style="background:var(--a2)">📡</span> Electronics &amp; IoT</h3>
+          <div class="chips">
+            <span class="chip">Circuit analysis</span><span class="chip">Signals &amp; systems</span>
+            <span class="chip">Digital logic</span><span class="chip">Communication systems</span>
+            <span class="chip">LoRaWAN nodes</span><span class="chip">Sensor data</span>
+            <span class="chip">Sensor networks</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3><span class="ic" style="background:var(--a1)">📚</span> Research &amp; Writing</h3>
+          <div class="chips">
+            <span class="chip">LoRaWAN</span><span class="chip">Simulation</span><span class="chip">LaTeX</span>
+            <span class="chip">Technical writing</span><span class="chip">Slide decks</span><span class="chip">Presenting</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3><span class="ic" style="background:var(--a4)">🧩</span> Programming basics</h3>
+          <div class="chips">
+            <span class="chip">OOP</span><span class="chip">Data structures</span><span class="chip">File handling</span>
+            <span class="chip">Search &amp; sort</span><span class="chip">Minimax</span><span class="chip">Debugging</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker" style="background:var(--a3)">04 — Experience</span>
+          <h2>What I have done so far</h2>
+        </div>
+        <p>Study, internship and research, in the order they happened.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="card">
+            <span class="tl-when">Dec 2026 — now</span>
+            <h3>AI internship · CodSoft</h3>
+            <div class="tl-role">Remote · Python, OpenCV, scikit-learn</div>
+            <p>Five tasks in one program: a rule-based chatbot, a Tic-Tac-Toe AI with minimax, an image captioning model, a recommendation system, and a face detection app with recognition. Each task ended with a working build and a short report.</p>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="card">
+            <span class="tl-when">Dec 2026</span>
+            <h3>Research paper · LoRaWAN energy study</h3>
+            <div class="tl-role">Solo author · simulation and writing</div>
+            <p>I built a simulation of a battery-powered LoRaWAN node and measured how much energy goes to data that is actually useful. The paper covers the method, the results and the limits of the model. It is on a public site with the PDF.</p>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="card">
+            <span class="tl-when">2026</span>
+            <h3>AppliSense</h3>
+            <div class="tl-role">Project lead · appliance sensing</div>
+            <p>My appliance project: a design for sensing what an appliance is doing from its power use. I made the work and the presentation deck that explains it.</p>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="card">
+            <span class="tl-when">Ongoing</span>
+            <h3>B.Tech · Amrita Vishwa Vidyapeetham</h3>
+            <div class="tl-role">Electronics and Communication Engineering</div>
+            <p>Course work in circuits, signals, digital electronics and communication systems, with programming and data structures on the software side.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker">05 — Projects</span>
+          <h2>Things I've made</h2>
+        </div>
+        <p>Filter by type. Each card links to the code or the live demo.</p>
+      </div>
+
+      <div class="filters reveal" role="group" aria-label="Filter projects">
+        <button class="filter" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" data-filter="web" aria-pressed="false">Web</button>
+        <button class="filter" data-filter="ai" aria-pressed="false">AI &amp; ML</button>
+        <button class="filter" data-filter="cpp" aria-pressed="false">C / C++</button>
+        <button class="filter" data-filter="research" aria-pressed="false">Research</button>
+        <button class="filter" data-filter="other" aria-pressed="false">Other</button>
+      </div>
+
+      <div class="proj-grid" id="projGrid">
+        <article class="card proj" data-cat="research">
+          <div class="top"><h3>LoRaWAN: energy of useful data</h3><a class="arrow" href="https://lorawan-energy-study-vz8b6j.freebuff.site" target="_blank" rel="noopener" aria-label="Read the paper">↗</a></div>
+          <p>My research paper. A reproducible simulation of how much battery a LoRaWAN sensor spends to send data that is actually useful. Preprint, December 2026.</p>
+          <div class="tags"><span class="tag">LoRaWAN</span><span class="tag">Simulation</span><span class="tag">Research</span></div>
+        </article>
+
+        <article class="card proj" data-cat="ai">
+          <div class="top"><h3>CodSoft AI internship</h3><a class="arrow" href="https://github.com/JagadeshBhandakavi/CODSOFT_TASKS" target="_blank" rel="noopener" aria-label="Code">↗</a></div>
+          <p>Five AI tasks: a rule-based chatbot, Tic-Tac-Toe with minimax, image captioning, a recommendation system, and face detection with recognition.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">AI</span></div>
+        </article>
+
+        <article class="card proj" data-cat="other">
+          <div class="top"><h3>AppliSense</h3><a class="arrow" href="https://drive.google.com/drive/folders/1uCCP799hebmY6FdJIZd6k-Wh2GMSOCyZ" target="_blank" rel="noopener" aria-label="Open the project folder">↗</a></div>
+          <p>My appliance project. The folder holds the work and the presentation deck I made for it.</p>
+          <div class="tags"><span class="tag">Appliance</span><span class="tag">Deck</span><span class="tag">Project</span></div>
+        </article>
+
+        <article class="card proj" data-cat="web">
+          <div class="top"><h3>DepositDost</h3><a class="arrow" href="https://github.com/JagadeshBhandakavi/DepositDost" target="_blank" rel="noopener" aria-label="Code">↗</a></div>
+          <p>Rental deposit protection for Indian tenants. You sign and photograph the flat at move-in, so the move-out deduction fight is already settled.</p>
+          <div class="tags"><span class="tag">Web</span><span class="tag">Product</span></div>
+        </article>
+
+        <article class="card proj" data-cat="cpp">
+          <div class="top"><h3>Library Management System</h3><a class="arrow" href="https://github.com/JagadeshBhandakavi/cpp-library-management-system" target="_blank" rel="noopener" aria-label="Code">↗</a></div>
+          <p>A console app in C++. Add, display, search, issue, return and delete books.</p>
+          <div class="tags"><span class="tag">C++</span><span class="tag">OOP</span><span class="tag">Console</span></div>
+        </article>
+
+        <article class="card proj" data-cat="cpp">
+          <div class="top"><h3>Student Management System</h3><a class="arrow" href="https://github.com/JagadeshBhandakavi/Student-Management-" target="_blank" rel="noopener" aria-label="Code">↗</a></div>
+          <p>A C++ student record tracker with a text-screen menu. It saves records to studentRecord.txt, so the data stays after you close the app.</p>
+          <div class="tags"><span class="tag">C++</span><span class="tag">File handling</span></div>
+        </article>
+
+        <article class="card proj" data-cat="cpp">
+          <div class="top"><h3>Bank Management System</h3><a class="arrow" href="https://github.com/JagadeshBhandakavi/Bank-Management-System-Using-C-" target="_blank" rel="noopener" aria-label="Code">↗</a></div>
+          <p>A console bank management system written in C.</p>
+          <div class="tags"><span class="tag">C</span><span class="tag">Console</span></div>
+        </article>
+
+        <article class="card proj" data-cat="cpp">
+          <div class="top"><h3>Tic-Tac-Toe</h3><a class="arrow" href="https://github.com/JagadeshBhandakavi/cpp-tic-tac-toe" target="_blank" rel="noopener" aria-label="Code">↗</a></div>
+          <p>Two-player Tic-Tac-Toe in the terminal, written in C++.</p>
+          <div class="tags"><span class="tag">C++</span><span class="tag">Game</span></div>
+        </article>
+
+        <article class="card proj" data-cat="web">
+          <div class="top"><h3>Portfolio Website</h3><a class="arrow" href="#top" aria-label="Live site">↗</a></div>
+          <p>This site: a hand-coded, single-page portfolio with playful colours, filters and smooth motion. No framework, no build step.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NOW ================= -->
+  <section id="now" style="background:color-mix(in srgb,var(--a2) 14%,var(--bg))">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker" style="background:var(--a4);color:var(--ink)">06 — Right now</span>
+          <h2>What I am working on</h2>
+        </div>
+        <p>A short list. This part of the page changes as I learn.</p>
+      </div>
+      <div class="now-grid">
+        <div class="now-card reveal"><span class="big">📡</span><h3>LoRaWAN energy</h3><p>Next step on the paper: more node settings, and a longer battery test in the simulation.</p></div>
+        <div class="now-card reveal"><span class="big">🧠</span><h3>AI basics</h3><p>Going deeper on how models learn, not just how to call them. Small models, small data, clear results.</p></div>
+        <div class="now-card reveal"><span class="big">🔌</span><h3>Hardware and code</h3><p>Reading sensor data with a microcontroller and sending it over a radio link. The bridge between my two subjects.</p></div>
+        <div class="now-card reveal"><span class="big">🌐</span><h3>Better web pages</h3><p>Plain HTML, CSS and JavaScript — like this site. Fast pages with no framework and no build step.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAPER ================= -->
+  <section id="paper" style="padding:12px 0 0">
+    <div class="wrap">
+      <div class="paper reveal">
+        <div>
+          <span class="badge" style="box-shadow:none;background:#fff;color:var(--ink)">📄 Research paper</span>
+          <h3 style="margin-top:14px">Energy cost of useful data in a LoRaWAN sensor</h3>
+          <p>A reproducible simulation study of on-node filtering and adaptive spreading factor in a battery-powered LoRaWAN node. Method, data and results are on the paper site.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end">
+            <a class="btn" href="https://lorawan-energy-study-vz8b6j.freebuff.site" target="_blank" rel="noopener">Open the paper ↗</a>
+            <a class="btn" style="background:#fff;color:var(--ink)" href="https://drive.google.com/file/d/1Tff34hU_HBBsHdqOF5_XmOFw9dFRQjSK/view" target="_blank" rel="noopener">PDF</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker" style="background:var(--a1);color:var(--ink)">07 — Contact</span>
+          <h2>Find me online</h2>
+        </div>
+        <p>Internship, project or a question about the paper? My inbox and my phone are open.</p>
+      </div>
+
+      <div class="contact-grid">
+        <a class="contact-card reveal" href="https://github.com/JagadeshBhandakavi" target="_blank" rel="noopener">
+          <span class="em">🐙</span><span><b>GitHub</b><small>@JagadeshBhandakavi</small></span>
+        </a>
+        <a class="contact-card reveal" href="https://www.linkedin.com/in/jagadesh-bhandakavi-2766a340b" target="_blank" rel="noopener">
+          <span class="em">in</span><span><b>LinkedIn</b><small>Work and updates</small></span>
+        </a>
+        <a class="contact-card reveal" href="mailto:jagadeshwarabhandakavi@gmail.com">
+          <span class="em">✉️</span><span><b>Gmail</b><small>jagadeshwarabhandakavi@gmail.com</small></span>
+        </a>
+        <a class="contact-card reveal" href="tel:+918867012995">
+          <span class="em">📞</span><span><b>Phone</b><small>+91 88670 12995</small></span>
+        </a>
+        <a class="contact-card reveal" href="https://lorawan-energy-study-vz8b6j.freebuff.site" target="_blank" rel="noopener">
+          <span class="em">📄</span><span><b>Research site</b><small>My paper, in full</small></span>
+        </a>
+      </div>
+
+      <div class="copy-mail">
+        <button class="btn fill" id="copyBtn">Copy my email 📋</button>
+        <button class="btn" id="copyPhone">Copy my phone 📱</button>
+        <span style="font-size:14.5px;opacity:.75">or just say hi — I reply fast.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>© <span id="year"></span> Jagadesh Bhandakavi · ECE, Amrita Vishwa Vidyapeetham · <a href="tel:+918867012995" style="text-decoration:none">8867012995</a></div>
+    <div class="foot-links">
+      <a href="#top">Top ↑</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#paper">Research</a>
+    </div>
+  </div>
+</footer>
+
+<div class="popwrap"><button class="popbtn" id="popBtn" title="Change the colours" aria-label="Change the colours">🎨</button></div>
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+/* ================= palette presets (the 🎨 button) ================= */
+const PALETTES = [
+  {bg:"#FFF7EC", ink:"#171420", card:"#FFFFFF", a1:"#C9F76F", a2:"#FF7A6B", a3:"#8B6BFF", a4:"#63C7FF"}, // sunny
+  {bg:"#F3F0FF", ink:"#151228", card:"#FFFFFF", a1:"#FFD166", a2:"#FF5C8A", a3:"#6C4BFF", a4:"#4ADE80"}, // candy
+  {bg:"#08131A", ink:"#F2F7F5", card:"#10222C", a1:"#3DFFB0", a2:"#FF7A6B", a3:"#7C9CFF", a4:"#FFD166"}, // night
+  {bg:"#FFF1F2", ink:"#211A1B", card:"#FFFFFF", a1:"#FFB4A2", a2:"#FF6B6B", a3:"#B14AED", a4:"#6FE7D8"}, // peach
+  {bg:"#F0FBFF", ink:"#0D2230", card:"#FFFFFF", a1:"#8EF0C0", a2:"#FF8A5B", a3:"#3D7BFF", a4:"#FFE066"}  // ocean
+];
+let pIndex = 0;
+const popBtn = document.getElementById("popBtn");
+popBtn.addEventListener("click", () => {
+  pIndex = (pIndex + 1) % PALETTES.length;
+  const p = PALETTES[pIndex];
+  for (const k in p) document.documentElement.style.setProperty("--" + k, p[k]);
+  toast("New colours 🎨");
+});
+
+/* ================= toast ================= */
+const toastEl = document.getElementById("toast");
+let toastTimer;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+}
+
+/* ================= copy email ================= */
+const EMAIL = "jagadeshwarabhandakavi@gmail.com";
+const PHONE = "8867012995";
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(EMAIL);
+    toast("Email copied ✓");
+  } catch {
+    toast(EMAIL);
+  }
+});
+document.getElementById("copyPhone").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(PHONE);
+    toast("Phone copied ✓");
+  } catch {
+    toast(PHONE);
+  }
+});
+
+/* ================= scroll progress + sticky nav ================= */
+const prog = document.getElementById("prog");
+const nav = document.getElementById("nav");
+function onScroll(){
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  nav.classList.toggle("stuck", h.scrollTop > 12);
+}
+document.addEventListener("scroll", onScroll, {passive:true});
+onScroll();
+
+/* ================= mouse glow ================= */
+addEventListener("pointermove", e => {
+  document.body.style.setProperty("--mx", e.clientX + "px");
+  document.body.style.setProperty("--my", e.clientY + "px");
+}, {passive:true});
+
+/* ================= reveal on scroll ================= */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (en.isIntersecting){
+      en.target.classList.add("in");
+      if (en.target.querySelector("[data-count]")) countUp(en.target);
+      io.unobserve(en.target);
+    }
+  });
+}, {threshold:0.14});
+document.querySelectorAll(".reveal").forEach((el, i) => {
+  el.style.transitionDelay = (i % 4) * 60 + "ms";
+  io.observe(el);
+});
+
+/* ================= counters ================= */
+function countUp(scope){
+  scope.querySelectorAll("[data-count]").forEach(el => {
+    const target = +el.dataset.count;
+    let n = 0;
+    const step = Math.max(1, Math.round(target / 26));
+    const t = setInterval(() => {
+      n += step;
+      if (n >= target){ n = target; clearInterval(t); }
+      el.textContent = n + (target >= 10 ? "+" : "");
+    }, 34);
+  });
+}
+
+/* ================= project filter ================= */
+const filters = document.querySelectorAll(".filter");
+filters.forEach(btn => {
+  btn.addEventListener("click", () => {
+    filters.forEach(b => b.setAttribute("aria-pressed", "false"));
+    btn.setAttribute("aria-pressed", "true");
+    const want = btn.dataset.filter;
+    document.querySelectorAll(".proj").forEach((card, i) => {
+      const show = want === "all" || card.dataset.cat === want;
+      card.style.display = show ? "flex" : "none";
+      if (show){
+        card.style.animation = "none";
+        void card.offsetWidth;
+        card.style.animation = `pop .35s ${i * 40}ms forwards`;
+      }
+    });
+  });
+});
+
+/* ================= gentle tilt on the photo ================= */
+document.querySelectorAll(".tilt").forEach(el => {
+  el.addEventListener("pointermove", e => {
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5;
+    const y = (e.clientY - r.top) / r.height - .5;
+    el.style.transform = `rotate(${x * 5}deg) scale(1.015) translate(${x * 6}px, ${y * 6}px)`;
+  });
+  el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+});
+
+/* ================= year ================= */
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
