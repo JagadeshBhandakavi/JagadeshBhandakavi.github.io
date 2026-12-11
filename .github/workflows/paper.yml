@@ -1,5 +1,6 @@
 name: paper
-on: workflow_dispatch: {}
+on:
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -17,7 +18,7 @@ jobs:
           sed -i \
             -e 's|https://lorawan-energy-study-vz8b6j\.freebuff\.site|paper/lorawan-energy-study.pdf|g' \
             -e 's|Method, data and results are on the paper site\.|Method, data and results are in the paper.|g' \
-            -e 's|>Open the paper ↗<|>Read the paper (PDF) ↗<|g' \
+            -e 's|>Open the paper [^<]*<|>Read the paper (PDF) <|g' \
             -e 's|aria-label="Read the paper"|aria-label="Read the paper, PDF"|g' \
             -e 's|<b>Research site</b><small>My paper, in full</small>|<b>Research paper</b><small>My paper, in full (PDF)</small>|g' \
             index.html
